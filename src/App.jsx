@@ -32,11 +32,11 @@ export default function MentalMathApp() {
   const [op, setOp] = useState("+");
   const [digitsA, setDigitsA] = useState(2);
   const [digitsB, setDigitsB] = useState(2);
-  const [speak, setSpeak] = useState(true);
+  const [speak, setSpeak] = useState(false);
   const [autoAdvanceOnCorrect, setAutoAdvanceOnCorrect] = useState(true);
   const [locale, setLocale] = useState("en-US");
   const [voiceName, setVoiceName] = useState("");
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
   const [a, setA] = useState(0);
   const [b, setB] = useState(0);
