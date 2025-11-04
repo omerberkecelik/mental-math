@@ -175,17 +175,19 @@ export default function MentalMathApp() {
   const digitOptions = Array.from({ length: 6 }, (_, i) => i + 1);
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col items-center p-6">
-      <div className="w-full max-w-3xl">
-        <header className="flex items-center justify-between gap-4 pb-4 border-b">
-          <h1 className="text-2xl font-bold">🧮 Mental Math Practice</h1>
-          <div className="text-sm text-gray-600">Accuracy: <span className="font-semibold">{accuracy}%</span> · Streak: <span className="font-semibold">{streak}</span></div>
+    <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col items-center px-4 py-6 sm:p-6 lg:p-10">
+      <div className="w-full max-w-3xl space-y-6 sm:space-y-8">
+        <header className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 pb-4 border-b">
+          <h1 className="text-xl sm:text-2xl font-bold">🧮 Mental Math Practice</h1>
+          <div className="text-xs sm:text-sm text-gray-600">
+            Accuracy: <span className="font-semibold">{accuracy}%</span> · Streak: <span className="font-semibold">{streak}</span>
+          </div>
         </header>
 
-        <section className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white rounded-2xl shadow p-4">
+        <section className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+          <div className="bg-white rounded-2xl shadow p-4 sm:p-5">
             <h2 className="font-semibold mb-3">Settings</h2>
-            <div className="grid grid-cols-2 gap-3 items-end">
+            <div className="grid grid-cols-1 gap-3 items-end sm:grid-cols-2">
               <label className="flex flex-col text-sm">
                 <span className="mb-1">Operation</span>
                 <select value={op} onChange={(e) => setOp(e.target.value)} className="border rounded-xl px-3 py-2">
@@ -213,12 +215,12 @@ export default function MentalMathApp() {
                 </label>
               </div>
             </div>
-            <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-              <label className="flex items-center gap-2">
+            <div className="mt-3 grid grid-cols-1 gap-3 text-xs sm:text-sm md:grid-cols-2">
+              <label className="flex items-center gap-2 leading-tight">
                 <input type="checkbox" className="w-4 h-4" checked={autoAdvanceOnCorrect} onChange={(e) => setAutoAdvanceOnCorrect(e.target.checked)} />
                 Auto-next when correct
               </label>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                 <select value={locale} onChange={(e) => setLocale(e.target.value)} className="border rounded-xl px-3 py-2 w-full">
                   <option value="en-US">English (US)</option>
                   <option value="en-GB">English (UK)</option>
@@ -232,31 +234,31 @@ export default function MentalMathApp() {
                   ))}
                 </select>
               </div>
-              <button onClick={() => speakQuestion(a, curOp, b)} className="md:col-span-2 inline-flex items-center justify-center rounded-xl px-3 py-2 border hover:bg-gray-50">
+              <button onClick={() => speakQuestion(a, curOp, b)} className="inline-flex items-center justify-center rounded-xl px-3 py-2 border hover:bg-gray-50 w-full md:col-span-2">
                 🔊 Speak this question (R)
               </button>
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl shadow p-4">
+          <div className="bg-white rounded-2xl shadow p-4 sm:p-5">
             <h2 className="font-semibold mb-3">Session</h2>
-            <div className="flex gap-2">
-              <button onClick={newQuestion} className="rounded-xl px-3 py-2 border hover:bg-gray-50">New Question (N)</button>
-              <button onClick={() => { setCorrect(0); setAttempts(0); setStreak(0); setResultMsg(""); }} className="rounded-xl px-3 py-2 border hover:bg-gray-50">Reset Stats</button>
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+              <button onClick={newQuestion} className="rounded-xl px-3 py-2 border hover:bg-gray-50 w-full sm:w-auto">New Question (N)</button>
+              <button onClick={() => { setCorrect(0); setAttempts(0); setStreak(0); setResultMsg(""); }} className="rounded-xl px-3 py-2 border hover:bg-gray-50 w-full sm:w-auto">Reset Stats</button>
             </div>
             <p className="text-xs text-gray-500 mt-2">Tip: Use Enter to check; R to repeat audio; N for next.</p>
           </div>
         </section>
 
-        <main className="mt-6">
-          <div className="bg-white rounded-2xl shadow p-6 flex flex-col items-center">
-            <div className="text-5xl font-semibold tracking-wide tabular-nums">
+        <main className="mt-6 sm:mt-8">
+          <div className="bg-white rounded-2xl shadow p-5 sm:p-6 flex flex-col items-center">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 lg:gap-6 text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-wide tabular-nums text-center">
               <span>{a}</span>
-              <span className="mx-4">{curOp}</span>
+              <span>{curOp}</span>
               <span>{b}</span>
             </div>
 
-            <div className="mt-6 flex items-center gap-3 w-full max-w-md">
+            <div className="mt-6 flex flex-col gap-3 w-full max-w-md sm:flex-row sm:items-center">
               <input
                 ref={inputRef}
                 value={answer}
@@ -264,17 +266,17 @@ export default function MentalMathApp() {
                 type="text"
                 inputMode="numeric"
                 placeholder="Your answer"
-                className="flex-1 border rounded-2xl px-4 py-3 text-lg tabular-nums"
+                className="flex-1 border rounded-2xl px-4 py-3 text-base sm:text-lg tabular-nums w-full"
               />
-              <button onClick={check} className="rounded-2xl px-4 py-3 border text-lg hover:bg-gray-50">Check</button>
+              <button onClick={check} className="rounded-2xl px-4 py-3 border text-base sm:text-lg hover:bg-gray-50 w-full sm:w-auto">Check</button>
             </div>
             {resultMsg && (
-              <div className={`mt-3 text-sm ${resultMsg.startsWith("✅") ? "text-emerald-700" : "text-rose-700"}`}>{resultMsg}</div>
+              <div className={`mt-3 text-sm text-center ${resultMsg.startsWith("✅") ? "text-emerald-700" : "text-rose-700"}`}>{resultMsg}</div>
             )}
           </div>
         </main>
 
-        <footer className="mt-6 text-center text-xs text-gray-500">
+        <footer className="pt-2 text-center text-[11px] sm:text-xs text-gray-500">
           Built with ❤️ · Keyboard friendly · Works offline once loaded · Uses Web Speech API for voice
         </footer>
       </div>
