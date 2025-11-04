@@ -175,8 +175,8 @@ export default function MentalMathApp() {
   const digitOptions = Array.from({ length: 6 }, (_, i) => i + 1);
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col items-center px-4 py-6 sm:p-6 lg:p-10">
-      <div className="w-full max-w-3xl space-y-6 sm:space-y-8">
+    <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col items-center p-4 sm:p-6">
+      <div className="w-full max-w-6xl px-2 sm:px-6 md:px-10 lg:px-20 xl:px-32">
         <header className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 pb-4 border-b">
           <h1 className="text-xl sm:text-2xl font-bold">🧮 Mental Math Practice</h1>
           <div className="text-xs sm:text-sm text-gray-600">
