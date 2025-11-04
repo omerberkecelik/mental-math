@@ -3,3 +3,7 @@
 @tailwind utilities;
 
 html, body, #root { height: 100%; }
+
+html {
+  font-size: 110%; /* Try 100–115% depending on your preference */
+}
