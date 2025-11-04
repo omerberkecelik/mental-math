@@ -175,13 +175,21 @@ export default function MentalMathApp() {
   const digitOptions = Array.from({ length: 6 }, (_, i) => i + 1);
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col items-center p-4 sm:p-6">
+    <div className="min-h-screen bg-zinc-900 text-zinc-100 flex flex-col items-center p-4 sm:p-6">
       <div className="w-full max-w-6xl px-2 sm:px-6 md:px-10 lg:px-20 xl:px-32">
         <header className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 pb-4 border-b">
           <h1 className="text-xl sm:text-2xl font-bold">🧮 Mental Math Practice</h1>
-          <div className="text-xs sm:text-sm text-gray-600">
+          <div className="text-xs sm:text-sm text-zinc-300">
             Accuracy: <span className="font-semibold">{accuracy}%</span> · Streak: <span className="font-semibold">{streak}</span>
           </div>
+          <button
+              onClick={() => {
+              document.documentElement.classList.toggle("dark");
+            }}
+            className="rounded-xl px-3 py-2 border hover:bg-zinc-800/50"
+          >
+            🌓 Toggle Theme
+          </button>
         </header>
 
         <section className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
@@ -246,7 +254,7 @@ export default function MentalMathApp() {
               <button onClick={newQuestion} className="rounded-xl px-3 py-2 border hover:bg-gray-50 w-full sm:w-auto">New Question (N)</button>
               <button onClick={() => { setCorrect(0); setAttempts(0); setStreak(0); setResultMsg(""); }} className="rounded-xl px-3 py-2 border hover:bg-gray-50 w-full sm:w-auto">Reset Stats</button>
             </div>
-            <p className="text-xs text-gray-500 mt-2">Tip: Use Enter to check; R to repeat audio; N for next.</p>
+            <p className="text-xs text-zinc-400 mt-2">Tip: Use Enter to check; R to repeat audio; N for next.</p>
           </div>
         </section>
 
@@ -276,7 +284,7 @@ export default function MentalMathApp() {
           </div>
         </main>
 
-        <footer className="pt-2 text-center text-[11px] sm:text-xs text-gray-500">
+        <footer className="pt-2 text-center text-[11px] sm:text-xs text-zinc-400">
           Built with ❤️ · Keyboard friendly · Works offline once loaded · Uses Web Speech API for voice
         </footer>
       </div>
